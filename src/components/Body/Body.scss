@@ -1,0 +1,51 @@
+// Body component styles
+.body {
+  flex: 1;
+  background: var(--color-background-main);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scrollable-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 20px 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 0; // Allow flex item to shrink below its content size
+}
+
+// Loading spinner animation
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background-white);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow-medium);
+}
+
+.error-message {
+  margin: 20px 0;
+  font-size: 0.95rem;
+}
+
+// Responsive Design for Body component
+@media (max-width: 768px) {
+  .scrollable-content {
+    padding: 20px 16px 40px 16px;
+  }
+}

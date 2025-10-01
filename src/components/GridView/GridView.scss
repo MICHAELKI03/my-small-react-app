@@ -1,0 +1,281 @@
+.grid-container {
+  background: var(--color-background-white);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px var(--color-shadow-light);
+  overflow: hidden;
+  border: 1px solid var(--color-border-white);
+  max-height: var(
+    --container-max-height
+  ); // Use max-height instead of fixed height
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-body {
+  overflow-y: overlay; // Use overlay to hide scrollbar when not needed
+  overflow-x: hidden;
+  max-height: calc(
+    var(--container-max-height) - 60px
+  ); // Subtract header height (approximate)
+}
+
+/* Fallback for browsers that don't support overlay */
+@supports not (overflow-y: overlay) {
+  .grid-body {
+    overflow-y: auto;
+  }
+
+  /* Hide scrollbar when content fits */
+  .grid-body:not(.scrollable) {
+    overflow-y: hidden;
+  }
+}
+
+.virtual-scroll-container {
+  height: 100%;
+  overflow-y: overlay; // Use overlay to hide scrollbar when not needed
+  overflow-x: hidden;
+}
+
+.grid-body:not(.scrollable) {
+  overflow-y: hidden;
+
+  .virtual-scroll-container {
+    overflow-y: hidden; // Use hidden to hide scrollbar when not needed
+  }
+}
+
+/* Fallback for browsers that don't support overlay */
+@supports not (overflow-y: overlay) {
+  .virtual-scroll-container {
+    overflow-y: auto;
+  }
+
+  /* Hide scrollbar when content fits */
+  .virtual-scroll-container:not(.scrollable) {
+    overflow-y: hidden;
+  }
+}
+
+.virtual-scroll-spacer {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+.grid-body.virtual-scroll-container .grid-table {
+  position: relative;
+}
+
+.grid-body.virtual-scroll-container .grid-table tbody tr {
+  box-sizing: border-box;
+  display: table-row;
+  width: 100%;
+}
+
+.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  table-layout: fixed; // Force consistent column width calculations
+  flex-shrink: 0; // Prevent header from shrinking
+}
+
+.grid-header-sticky {
+  background: var(--color-primary-gradient);
+  color: var(--color-text-white);
+}
+
+.grid-table th {
+  padding: 20px 24px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: none;
+  background: var(--color-primary-gradient);
+  display: table-cell;
+  box-sizing: border-box;
+}
+
+.grid-table th:nth-child(1),
+.grid-table td:nth-child(1) {
+  width: 30%;
+}
+
+.grid-table th:nth-child(2),
+.grid-table td:nth-child(2) {
+  width: 40%;
+}
+
+.grid-table th:nth-child(3),
+.grid-table td:nth-child(3) {
+  width: 30%;
+}
+
+.grid-table tbody tr {
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background-color 0.2s ease;
+}
+
+.grid-table tbody tr:hover {
+  background-color: var(--color-background-hover-light);
+}
+
+.grid-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.grid-table td {
+  padding: 20px 24px;
+  border: none;
+  vertical-align: top;
+  display: table-cell;
+  box-sizing: border-box;
+}
+
+.contact-id {
+  font-weight: 600;
+  color: var(--color-primary-blue);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.contact-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+}
+
+.contact-email {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.contact-phone {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  font-family: monospace;
+}
+
+// Virtual scrolling row and cell styles
+.virtual-scroll-spacer-row {
+  border: none !important;
+}
+
+.virtual-row {
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background-color 0.2s ease;
+  background: var(--color-background-white);
+
+  &:hover {
+    background-color: var(--color-background-hover-light);
+  }
+}
+
+.virtual-cell {
+  padding: 20px 24px;
+  vertical-align: top;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0; // Prevent cells from shrinking
+
+  &.contact-name {
+    width: 30%;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-size: 1.1rem;
+  }
+
+  &.contact-email {
+    width: 40%;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  &.contact-phone {
+    width: 30%;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    font-family: monospace;
+  }
+}
+
+// Responsive Design for Grid
+@media (max-width: 768px) {
+  .grid-table th,
+  .grid-table td {
+    padding: 16px 20px;
+  }
+
+  .grid-table th {
+    font-size: 1rem;
+  }
+
+  .virtual-cell {
+    padding: 16px 20px;
+
+    &.contact-name {
+      font-size: 1rem;
+    }
+  }
+
+  .contact-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-table {
+    font-size: 0.9rem;
+  }
+
+  .grid-table th,
+  .grid-table td {
+    padding: 12px 16px;
+  }
+
+  .grid-table th:nth-child(1),
+  .grid-table td:nth-child(1) {
+    width: 25%;
+  }
+
+  .grid-table th:nth-child(2),
+  .grid-table td:nth-child(2) {
+    width: 45%;
+  }
+
+  .grid-table th:nth-child(3),
+  .grid-table td:nth-child(3) {
+    width: 30%;
+  }
+
+  .virtual-cell {
+    padding: 12px 16px;
+
+    &.contact-name {
+      width: 25% !important;
+      font-size: 0.95rem;
+    }
+
+    &.contact-email {
+      width: 45% !important;
+      font-size: 0.9rem;
+    }
+
+    &.contact-phone {
+      width: 30% !important;
+      font-size: 0.9rem;
+    }
+  }
+
+  .contact-name {
+    font-size: 0.95rem;
+  }
+
+  .contact-email,
+  .contact-phone {
+    font-size: 0.9rem;
+  }
+}

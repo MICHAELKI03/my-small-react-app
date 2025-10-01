@@ -1,0 +1,201 @@
+.cards-container {
+  position: relative;
+  max-height: var(--container-max-height); // Add max-height to match GridView
+  overflow-y: overlay; // Use overlay to hide scrollbar when not needed
+  overflow-x: hidden;
+}
+
+/* Fallback for browsers that don't support overlay */
+@supports not (overflow-y: overlay) {
+  .cards-container {
+    overflow-y: auto;
+  }
+
+  /* Hide scrollbar when content fits */
+  .cards-container:not(.scrollable) {
+    overflow-y: hidden;
+
+    .virtual-scroll-container {
+      height: --webkit-fill-available; // Use hidden to hide scrollbar when not needed
+    }
+  }
+}
+
+.cards-container {
+  .virtual-scroll-container {
+    height: auto; // Allow natural height when content is small
+    max-height: var(--container-max-height);
+    overflow-y: overlay; // Use overlay to hide scrollbar when not needed
+  }
+}
+
+/* Fallback for browsers that don't support overlay */
+@supports not (overflow-y: overlay) {
+  .cards-container.virtual-scroll-container {
+    overflow-y: auto;
+  }
+
+  /* Hide scrollbar when content fits */
+  .cards-container.virtual-scroll-container:not(.scrollable) {
+    overflow-y: hidden;
+    height: --webkit-fill-available; // Use hidden to hide scrollbar when not needed
+  }
+}
+
+.card {
+  background: var(--color-background-white);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px var(--color-shadow-light);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  border: 1px solid var(--color-border-white);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px var(--color-shadow-dark);
+}
+
+.card-header {
+  background: var(--color-primary-gradient);
+  padding: 20px 24px;
+  color: var(--color-text-white);
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card-content p {
+  margin: 0 0 12px 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.card-content p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-content: start;
+}
+
+.contact-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 24px;
+}
+
+.contact-field strong {
+  white-space: nowrap;
+}
+
+.phone-number {
+  word-break: break-all;
+}
+
+.contact-info p strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+// Text truncation styles
+.truncated-text {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-header .truncated-text {
+  max-width: 100%;
+}
+
+.contact-field .truncated-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+// Tooltip styles
+.tooltip {
+  background: var(--color-background-overlay-light);
+  color: var(--color-text-white);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  max-width: 300px;
+  word-wrap: break-word;
+  box-shadow: 0 4px 12px var(--color-shadow-darkest);
+  pointer-events: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-100%) scale(1);
+  }
+}
+
+// Responsive Design for Cards
+@media (max-width: 768px) {
+  .card-header {
+    padding: 16px 20px;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .contact-field .truncated-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-header {
+    padding: 14px 16px;
+  }
+
+  .card-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .card-content {
+    padding: 16px;
+  }
+
+  .contact-field {
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+  }
+
+  .contact-field .truncated-text {
+    font-size: 0.85rem;
+  }
+
+  .tooltip {
+    font-size: 0.8rem;
+    max-width: 250px;
+    padding: 6px 10px;
+  }
+}

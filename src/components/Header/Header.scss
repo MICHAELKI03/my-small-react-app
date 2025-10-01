@@ -1,0 +1,96 @@
+// Header component styles
+.App-header {
+  background-color: var(--color-background-header-dark);
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: calc(10px + 2vmin);
+  color: var(--color-text-white);
+  padding: 0 20px;
+  box-shadow: 0 2px 4px var(--color-shadow-medium);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 80px;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-section {
+  background: var(--color-background-white);
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 8px 32px var(--color-shadow-medium);
+  padding: 0;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.hero-content {
+  text-align: center;
+  padding: 12px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  background: var(--color-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+// Responsive Design for hero section in header
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 10px 20px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+}

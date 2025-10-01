@@ -1,0 +1,79 @@
+/* CSS Custom Properties (Variables) */
+:root {
+  /* Layout Constants */
+  --container-max-height: 594px;
+
+  /* Primary Brand Colors */
+  --color-primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color-primary-gradient-hover: linear-gradient(
+    135deg,
+    #7c8fec 0%,
+    #8b5cb5 100%
+  );
+  --color-primary-blue: #667eea;
+  --color-primary-purple: #764ba2;
+  --color-primary-blue-light: #7c8fec;
+  --color-primary-purple-light: #8b5cb5;
+
+  /* Secondary Colors */
+  --color-secondary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --color-secondary-gradient-hover: linear-gradient(
+    135deg,
+    #5fb5ff 0%,
+    #1af5ff 100%
+  );
+  --color-secondary-blue: #4facfe;
+  --color-secondary-cyan: #00f2fe;
+  --color-secondary-blue-light: #5fb5ff;
+  --color-secondary-cyan-light: #1af5ff;
+  --color-secondary-accent: #007acc;
+
+  /* Background Colors */
+  --color-background-main: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --color-background-white: #ffffff;
+  --color-background-header-dark: #282c34;
+  --color-background-overlay: rgba(0, 0, 0, 0.5);
+  --color-background-overlay-light: rgba(0, 0, 0, 0.9);
+  --color-background-overlay-white: rgba(255, 255, 255, 0.9);
+  --color-background-overlay-white-light: rgba(255, 255, 255, 0.2);
+  --color-background-overlay-white-medium: rgba(255, 255, 255, 0.6);
+  --color-background-hover-light: #f8f9ff;
+  --color-background-disabled: #cccccc;
+
+  /* Text Colors */
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-text-white: #ffffff;
+  --color-text-link: #61dafb;
+
+  /* Border Colors */
+  --color-border-light: #f0f0f0;
+  --color-border-medium: #e0e0e0;
+  --color-border-focus: #4facfe;
+  --color-border-white: rgba(255, 255, 255, 0.2);
+
+  /* Status Colors */
+  --color-status-error-background: #fee;
+  --color-status-error-text: #c33;
+  --color-status-error-border: #fcc;
+  --color-status-loading-spinner: #3498db;
+  --color-status-loading-background: #f3f3f3;
+
+  /* Shadow Colors */
+  --color-shadow-light: rgba(0, 0, 0, 0.08);
+  --color-shadow-medium: rgba(0, 0, 0, 0.1);
+  --color-shadow-dark: rgba(0, 0, 0, 0.15);
+  --color-shadow-darker: rgba(0, 0, 0, 0.2);
+  --color-shadow-darkest: rgba(0, 0, 0, 0.3);
+  --color-shadow-primary: rgba(102, 126, 234, 0.3);
+  --color-shadow-primary-hover: rgba(102, 126, 234, 0.4);
+  --color-shadow-secondary: rgba(79, 172, 254, 0.3);
+  --color-shadow-secondary-hover: rgba(79, 172, 254, 0.4);
+  --color-shadow-focus: rgba(79, 172, 254, 0.1);
+
+  /* Skeleton Loading Colors */
+  --color-skeleton-base: #f0f0f0;
+  --color-skeleton-gradient: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  --color-skeleton-shimmer: rgba(255, 255, 255, 0.6);
+}
